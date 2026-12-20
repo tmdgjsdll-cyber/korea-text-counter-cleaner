@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>글자수 세기·바이트·원고지 계산 가이드 — 자소서 1000바이트·텍스트 정리 팁 | 글자수 세기·정리</title>
+<meta name="description" content="글자수 세기 기준을 정리한 가이드. 공백 포함·제외 글자수 차이, 자기소개서 EUC-KR 1000바이트·2000바이트 계산법, UTF-8과의 차이, 200자 원고지 매수 계산공식, 블로그·보고서 글자수 활용법, HTML 태그·중복 공백 정리 순서, 자주 하는 실수를 다룹니다.">
+<meta name="keywords" content="글자수 세기 기준, 공백 포함 공백 제외 차이, 자기소개서 1000바이트, 자소서 글자수 계산, EUC-KR 2바이트, UTF-8 3바이트, 200자 원고지 매수 공식, 원고지 계산법, 블로그 글자수, 텍스트 정리 팁">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://text.rttp.kr/guide.html">
+<meta name="google-adsense-account" content="ca-pub-4256517596046842">
+<meta property="og:type" content="article">
+<meta property="og:title" content="글자수 세기·바이트·원고지 계산 가이드">
+<meta property="og:description" content="공백 포함·제외 차이, 자소서 EUC-KR 바이트, 200자 원고지 매수 공식, 텍스트 정리 활용법과 자주 하는 실수까지 정리한 글자수 가이드.">
+<meta property="og:url" content="https://text.rttp.kr/guide.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<!-- 애드센스 승인 후 아래 주석을 해제하면 광고가 표시됩니다.
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "글자수 세기·바이트·원고지 계산 가이드",
+  "description": "공백 포함·제외 글자수 차이, 자기소개서 EUC-KR 바이트 계산, 200자 원고지 매수 공식, 텍스트 정리 활용 순서와 자주 하는 실수를 정리한 가이드.",
+  "inLanguage": "ko",
+  "mainEntityOfPage": "https://text.rttp.kr/guide.html",
+  "author": { "@type": "Organization", "name": "글자수 세기·텍스트 정리기" },
+  "publisher": { "@type": "Organization", "name": "글자수 세기·텍스트 정리기" }
+}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">✍</span>
+      <span>글자수 세기·정리</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="index.html#tool">글자수 세기</a>
+      <a href="guide.html">글자수 가이드</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="eyebrow">가이드</span>
+    <h1>글자수 세기·바이트·원고지 계산 가이드</h1>
+    <p class="lead">공백 포함·제외 차이부터 자기소개서 바이트 기준, 200자 원고지 계산법, 지저분한 텍스트를 정리하는 순서까지 한 번에 정리했습니다.</p>
+  </div>
+</section>
+
+<main class="container">
+  <article class="section prose">
+
+    <nav class="toc" aria-label="목차">
+      <strong>목차</strong>
+      <ol>
+        <li><a href="#criteria">글자수 세는 기준 한눈에 정리</a></li>
+        <li><a href="#resume">자기소개서 글자수·바이트 기준</a></li>
+        <li><a href="#encoding">EUC-KR과 UTF-8, 무엇이 다른가요</a></li>
+        <li><a href="#blog">블로그·SNS·보고서 글자수 활용 팁</a></li>
+        <li><a href="#manuscript">200자 원고지 매수 계산법</a></li>
+        <li><a href="#cleanup">텍스트 정리 기능 활용 순서</a></li>
+        <li><a href="#goal">목표 글자수 관리와 임시저장 주의사항</a></li>
+        <li><a href="#mistakes">자주 하는 실수 5가지</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="criteria">1. 글자수 세는 기준 한눈에 정리</h2>
+    <p>"몇 자인지 세어 달라"는 요청은 계산 방식에 따라 결과가 크게 달라집니다. 특히 한국어 문서는 띄어쓰기와 인코딩 방식 때문에 같은 글도 기준에 따라 두 배 가까이 차이가 납니다.</p>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr><th>기준</th><th>세는 방법</th><th>예시 "안녕 hi"</th><th>주로 쓰는 곳</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>공백 포함 글자수</strong></td><td>띄어쓰기·줄바꿈 포함 모든 글자</td><td class="num">5자</td><td>자소서 500자·1000자, 블로그, 보고서</td></tr>
+          <tr><td><strong>공백 제외 글자수</strong></td><td>띄어쓰기·줄바꿈·탭 제외</td><td class="num">4자</td><td>공모전·원고 순수 글자 수</td></tr>
+          <tr><td><strong>EUC-KR 바이트</strong></td><td>한글 2 · 영문/숫자/공백 1 · 줄바꿈 2</td><td class="num">7바이트</td><td>기업 채용 자소서 바이트 제한</td></tr>
+          <tr><td><strong>UTF-8 바이트</strong></td><td>한글 3 · 영문/숫자/공백 1 · 줄바꿈 1</td><td class="num">9바이트</td><td>웹 게시글, DB, 파일 용량</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>위 예시에서 "안녕"은 한글 2글자, "hi"는 영문 2글자, 가운데 공백 1칸입니다. 공백 포함 5자·공백 제외 4자이며, EUC-KR로는 한글 4 + 공백 1 + 영문 2 = 7바이트, UTF-8로는 한글 6 + 공백 1 + 영문 2 = 9바이트입니다. <strong>한글 2바이트·영문/숫자/공백 1바이트</strong> 규칙만 기억하면 EUC-KR 바이트를 직접 계산할 수 있습니다.</p>
+
+    <h2 id="resume">2. 자기소개서 글자수·바이트 기준</h2>
+    <p>채용 자기소개서는 크게 두 가지 방식으로 분량을 제한합니다.</p>
+    <ul>
+      <li><strong>글자수 기준</strong>: "500자 이내", "1000자 이내"처럼 공백을 포함한 글자 수로 제한합니다. 사람인·잡코리아 등 채용 사이트의 글자수세기도 공백 포함 기준을 기본으로 보여 줍니다.</li>
+      <li><strong>바이트(Byte) 기준</strong>: "1000바이트 이내", "2000바이트 이내"처럼 EUC-KR(한글 2바이트) 기준으로 제한합니다. 글자수만 세면 한글과 영문 비율에 따라 실제 바이트가 달라지므로, 바이트 제한이 있는 지원서에서는 반드시 <strong>EUC-KR 바이트</strong>를 확인해야 합니다.</li>
+    </ul>
+    <h3>자소서 바이트 계산 예시</h3>
+    <ul>
+      <li>한글 500자(공백 없음) = 1,000바이트</li>
+      <li>한글 400자 + 공백 100칸 = 800 + 100 = 900바이트</li>
+      <li>한글 450자 + 공백 80칸 + 엔터 5번 = 900 + 80 + 10 = 990바이트</li>
+    </ul>
+    <div class="callout-warn">
+      <strong>주의!</strong> 채용 사이트마다 줄바꿈(Enter)을 1바이트로 세거나(UTF-8 기준), 공백을 제외해 세는 경우도 있습니다. 지원하는 기업의 입력창에 글을 붙여넣었을 때 표시되는 숫자가 가장 정확하므로, 이 도구의 값과 함께 사이트 표시값을 꼭 대조해 보세요.
+    </div>
+    <h3>자소서 문항 글자수를 채우는 요령</h3>
+    <ul>
+      <li>먼저 초안을 자유롭게 쓰고, 나중에 불필요한 수식어와 중복 문장을 덜어내며 분량을 맞춥니다.</li>
+      <li>문항별 목표 글자수를 정해 두고 이 도구의 <strong>목표 글자수 프로그레스 바</strong>로 남은 분량을 확인하면 분량 조절이 쉬워집니다.</li>
+      <li>바이트 제한이 빡빡할 때는 공백과 줄바꿈을 줄이는 것만으로도 수십 바이트를 아낄 수 있습니다.</li>
+    </ul>
+
+    <h2 id="encoding">3. EUC-KR과 UTF-8, 무엇이 다른가요</h2>
+    <p>컴퓨터는 문자를 숫자 부호로 저장하는데, 이 규칙을 <strong>인코딩</strong>이라고 합니다.</p>
+    <ul>
+      <li><strong>EUC-KR</strong>: 오래전부터 한국에서 쓰인 인코딩으로, 한글 한 글자를 2바이트로 표현합니다. 기업 채용 시스템·관공서 양식 등에서 여전히 "바이트" 기준으로 쓰입니다.</li>
+      <li><strong>UTF-8</strong>: 전 세계 문자를 모두 담을 수 있는 표준 인코딩으로, 한글은 3바이트, 이모지는 4바이트를 차지합니다. 요즘 웹사이트, 스마트폰, 문서 파일의 기본값입니다.</li>
+    </ul>
+    <p>그래서 같은 자기소개서라도 EUC-KR로는 1,000바이트, UTF-8로는 약 1,400~1,500바이트가 될 수 있습니다. 어느 기준을 요구하는지 모르겠다면 지원 사이트의 안내 문구("1000 Bytes", "1000자")를 먼저 확인하세요.</p>
+
+    <h2 id="blog">4. 블로그·SNS·보고서 글자수 활용 팁</h2>
+    <ul>
+      <li><strong>검색 노출용 메타 설명</strong>: 네이버·구글 검색 결과에 보이는 설명문은 대략 80~160자(공백 포함)가 적당합니다. 너무 길면 끝부분이 잘립니다.</li>
+      <li><strong>블로그 글 분량</strong>: 정보성 글은 1,500~2,500자 정도가 읽기 부담 없이 주제를 다루기 좋습니다. 분량보다 소제목과 핵심 요약이 더 중요합니다.</li>
+      <li><strong>보고서·기획서</strong>: 한 화면에 담기는 분량을 기준으로 1,000자 안팎을 한 절로 잡으면 읽기 편합니다.</li>
+      <li><strong>SNS·숏폼 스크립트</strong>: 30초 분량의 말하기 원고는 약 250~350자(초당 8~10자)가 기준입니다.</li>
+    </ul>
+
+    <h2 id="manuscript">5. 200자 원고지 매수 계산법</h2>
+    <p>원고지 1매는 <strong>200자</strong>를 기준으로 합니다. 원고지 매수는 다음 공식으로 계산합니다.</p>
+    <div class="callout">
+      <strong>200자 원고지 매수 = 공백 포함 글자수 ÷ 200</strong><br>
+      예: 1,050자 → 5.25 → <strong>5.3매</strong> · 2,000자 → <strong>10매</strong> · 350자 → <strong>1.8매</strong>
+    </div>
+    <p>출판사·공모전에서 "원고지 10매"라고 하면 보통 2,000자 안팎을 뜻합니다. 단, 일부 공모전은 공백 제외 글자 수를 기준으로 하기도 하므로 모집 요강의 기준을 꼭 확인하세요. 이 도구는 소수 첫째 자리까지 매수를 표시합니다.</p>
+
+    <h2 id="cleanup">6. 텍스트 정리 기능 활용 순서</h2>
+    <p>웹페이지나 문서에서 긁어온 글에는 줄마다 공백이 남고, 빈 줄이 겹치고, HTML 태그가 섞여 있는 경우가 많습니다. 이럴 때는 아래 순서로 정리하면 깔끔합니다.</p>
+    <ol>
+      <li><strong>HTML 태그 제거</strong> — 태그(&lt;p&gt;, &lt;br&gt; 등)와 &amp;nbsp; 같은 엔티티를 먼저 걷어냅니다. &lt;br&gt;은 줄바꿈으로 바꿔 문단이 유지됩니다.</li>
+      <li><strong>중복 공백 1개로</strong> — 연속된 공백과 탭을 한 칸으로 줄입니다.</li>
+      <li><strong>빈 줄 제거</strong> — 내용 없는 빈 줄을 모두 없앱니다.</li>
+      <li><strong>앞뒤 공백 제거</strong> — 글 맨 앞과 맨 끝에 남은 공백·줄바꿈을 지웁니다.</li>
+      <li><strong>줄바꿈 제거</strong> — 문단을 한 줄로 이어 붙일 때 사용합니다. 줄바꿈이 공백 한 칸으로 바뀝니다.</li>
+      <li><strong>영문 대문자 / 소문자</strong> — 영문 제목이나 코드, 이메일 주소의 대소문자를 한 번에 바꿉니다.</li>
+    </ol>
+    <p>정리 전후의 글자수·바이트 변화는 오른쪽 통계 카드에서 바로 비교할 수 있습니다. 잘못 눌렀을 때는 <strong>[되돌리기]</strong> 버튼으로 최대 60단계까지 차례로 되돌릴 수 있습니다.</p>
+
+    <h2 id="goal">7. 목표 글자수 관리와 임시저장 주의사항</h2>
+    <ul>
+      <li>목표 글자수 칸에 숫자를 직접 입력하거나 <strong>500·1000·1500·2000</strong> 프리셋을 누르면 프로그레스 바가 달성률을 보여 줍니다.</li>
+      <li>기준 선택에서 <strong>공백 포함 글자수·공백 제외 글자수·EUC-KR 바이트</strong> 중 원하는 기준을 고를 수 있습니다. 예를 들어 자소서 1000바이트 제한이라면 기준을 EUC-KR 바이트로 바꾸고 목표를 1000으로 두세요.</li>
+      <li>목표의 100%를 넘기면 프로그레스 바 색이 주황색으로 바뀌고 초과 분량을 알려 줍니다.</li>
+      <li>입력한 글은 이 브라우저의 localStorage에 자동으로 임시저장됩니다. 다만 기기를 바꾸거나 다른 브라우저를 쓰면 보이지 않고, 시크릿 모드를 닫거나 방문 기록을 지우면 삭제됩니다. 중요한 글은 [전체 복사] 후 별도 문서에도 보관하세요.</li>
+    </ul>
+
+    <h2 id="mistakes">8. 자주 하는 실수 5가지</h2>
+    <ol>
+      <li><strong>공백 포함과 공백 제외를 바꿔 확인</strong> — "1000자 이내"라고만 되어 있으면 보통 공백 포함입니다. 제출 전 기준을 다시 확인하세요.</li>
+      <li><strong>바이트 계산에서 줄바꿈을 빼먹음</strong> — EUC-KR 기준에서 줄바꿈(Enter)은 1글자지만 2바이트입니다. 문단이 많으면 수십 바이트 차이가 납니다.</li>
+      <li><strong>이모지·특수문자 주의</strong> — 이모지는 EUC-KR로 표현되지 않아 이 도구에서는 3바이트로 계산하고 UTF-8로는 4바이트입니다. 채용 사이트에 따라 글자 수나 깨짐 문제가 생길 수 있으니 자소서에는 가급적 쓰지 마세요.</li>
+      <li><strong>한글(HWP)·워드의 글자수와 다름</strong> — 문서 프로그램은 띄어쓰기·줄바꿈·개체(표·그림)를 세는 방식이 조금씩 다릅니다. 제출처의 기준이 우선입니다.</li>
+      <li><strong>정리한 글을 저장하지 않고 창 닫기</strong> — 임시저장은 이 브라우저에만 남습니다. 작업이 끝나면 복사해 다른 곳에 백업하세요.</li>
+    </ol>
+
+    <div class="callout">바로 계산해 보세요: <a href="index.html#tool"><strong>글자수 세기 도구로 이동 →</strong></a></div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">글자수 세기·텍스트 정리기</div>
+        <div>브라우저에서 바로 쓰는 무료 글자수·바이트·원고지 계산 도구</div>
+      </div>
+      <nav class="footer-links" aria-label="바닥글 메뉴">
+        <a href="index.html#tool">글자수 세기</a>
+        <a href="guide.html">글자수 가이드</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+      </nav>
+    </div>
+    <div class="footer-note">
+      모든 계산과 텍스트 정리는 이용자의 브라우저에서만 처리되며 입력한 내용은 서버로 전송되지 않습니다.<br>
+      © 2026 글자수 세기·텍스트 정리기 · 본 사이트는 Google AdSense 광고를 게재할 수 있습니다.
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
