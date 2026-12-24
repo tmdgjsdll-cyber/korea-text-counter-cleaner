@@ -27,6 +27,7 @@
 <meta property="og:locale" content="ko_KR">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<script src="i18n.js"></script>
 <!-- 애드센스 승인 후 아래 주석을 해제하면 광고가 표시됩니다.
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4256517596046842" crossorigin="anonymous"></script>
 -->
@@ -67,13 +68,20 @@
       <span class="brand-mark">✍</span>
       <span>글자수 세기·정리</span>
     </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#tool">글자수 세기</a>
-      <a href="guide.html">글자수 가이드</a>
-      <a href="#faq">FAQ</a>
-      <a href="about.html">소개</a>
-      <a href="privacy.html">개인정보</a>
-    </nav>
+    <div class="header-right">
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="#tool">글자수 세기</a>
+        <a href="guide.html">글자수 가이드</a>
+        <a href="#faq">FAQ</a>
+        <a href="about.html">소개</a>
+        <a href="privacy.html">개인정보</a>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
   </div>
 </header>
 

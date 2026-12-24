@@ -96,6 +96,48 @@ img { max-width: 100%; }
 .nav a { color: #34445a; padding: 6px 2px; }
 .nav a:hover { color: var(--primary-dark); text-decoration: none; }
 
+/* ---------- 언어 전환 (KO | EN) ---------- */
+.header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  min-width: 0;
+}
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  padding: 2px;
+}
+.lang-sep { color: var(--line-strong); font-size: 0.72rem; line-height: 1; }
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active { background: var(--primary); color: #fff; }
+@media (max-width: 720px) {
+  .site-header .container { flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; row-gap: 2px; }
+  .header-right { width: 100%; justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; gap: 8px 10px; }
+  .header-right .nav { flex: 1 1 auto; min-width: 0; }
+}
+
 /* ---------- 히어로 ---------- */
 .hero {
   background:
